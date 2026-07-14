@@ -11,10 +11,10 @@ Config = Config or {}
 ============================================================================]]--
 
 -- ── Framework ────────────────────────────────────────────────────────────────
--- Server framework OmniPanel reads from. Supported today: "vorp".
+-- Server framework OmniPanel reads from.
 Config.Framework = "vorp"
 
--- VORP inventory resource name (source of weapon/item data).
+-- Inventory resource name (source of weapon/item data).
 -- Change only if your server renamed the inventory resource.
 Config.VorpInventoryResource = "vorp_inventory"
 

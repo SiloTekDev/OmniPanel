@@ -88,7 +88,7 @@ OmniPanelDeathCauses = {
   [-577893115] = { label = "Poison Bottle", category = "UNKNOWN" }
 }
 
--- Converts a native RedM death hash into a panel-ready cause/weapon label.
+-- Converts a native death hash into a panel-ready cause/weapon label.
 function OmniPanelResolveDeathCause(hash)
   local numericHash = tonumber(hash)
 
