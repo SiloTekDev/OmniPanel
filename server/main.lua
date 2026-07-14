@@ -37,7 +37,7 @@ local function nowIso()
   return os.date("!%Y-%m-%dT%H:%M:%SZ")
 end
 
--- Converts player identifier strings into OmniPanel identifier objects.
+-- Converts RedM/FiveM identifier strings into OmniPanel identifier objects.
 local function normalizeIdentifier(identifier)
   local prefix, value = identifier:match("^([^:]+):(.+)$")
 

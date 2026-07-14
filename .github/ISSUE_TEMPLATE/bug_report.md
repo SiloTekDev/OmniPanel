@@ -10,7 +10,7 @@ A clear description of what went wrong.
 
 **Environment**
 - Agent version (from the boot line, e.g. `v1.0.0`):
-- Framework version:
+- Framework (VORP version):
 - Approx. player count:
 
 **Console output**

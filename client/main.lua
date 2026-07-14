@@ -17,7 +17,7 @@ local function resolveDeathCause(hash)
   }
 end
 
--- Converts a game vector into plain JSON fields.
+-- Converts a RedM vector into plain JSON fields.
 local function vectorPayload(coords)
   if not coords then
     return nil, nil, nil
@@ -53,7 +53,7 @@ local function getKillerType(killerEntity, victimPed, killerServerId)
   return "UNKNOWN"
 end
 
--- Reads the native death cause used by body-check scripts.
+-- Reads the RedM native death cause used by body-check scripts.
 local function getNativeDeathCause(victimPed)
   local ok, causeHash = pcall(function()
     return Citizen.InvokeNative(0x16FFE42AB2D2DC59, victimPed)

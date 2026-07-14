@@ -1,6 +1,6 @@
 # OmniPanel Agent
 
-**Read-only server-intelligence agent for game communities — by [SiloTek](https://silotek.dev).**
+**Free read-only server-intelligence agent for RedM / VORP servers — by [SiloTek](https://silotek.dev).**
 
 Streams live players, characters, economy, item / money / weapon transfers and deaths
 from your game server to your [OmniPanel](https://omnipanel.silotek.dev) dashboard over a
@@ -12,15 +12,18 @@ database and never stores your database password.
 - 📜 Connection, transfer and death logs
 - 🔒 Read-only, API-key authenticated, tuned for 150–200 player servers
 
+> This resource is **free**. OmniPanel is a separate, optional hosted dashboard
+> service. Not affiliated with or endorsed by Cfx.re, Rockstar Games or Take-Two.
+
 ---
 
 ## Requirements
 
-- A game server running a supported framework
+- A RedM server (FiveM-style server running the VORP framework)
+- [VORP Core](https://github.com/VORPCORE) and `vorp_inventory`
 - An OmniPanel account — <https://omnipanel.silotek.dev>
 
-> The current list of supported frameworks is shown in **OmniPanel → Server → Setup**
-> when you create your server. New adapters are added over time.
+> More framework adapters (e.g. RSG, custom SQL) are on the roadmap.
 
 ## Installation
 
@@ -45,7 +48,7 @@ database and never stores your database password.
 5. Start (or restart) your server. On boot you should see:
 
    ```text
-   [OmniPanel] OmniPanel agent v1.0.1 — SiloTek · read-only telemetry
+   [OmniPanel] OmniPanel agent v1.0.2 — SiloTek · read-only telemetry
    ```
 
 ## Configuration
@@ -55,6 +58,7 @@ safely. API credentials do **not** go here — they belong in `credentials.lua`.
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
+| `Framework` | `"vorp"` | Server framework OmniPanel reads from |
 | `HeartbeatIntervalSeconds` | `45` | Keeps the server marked **online** and pulls module toggles |
 | `PlayerSnapshotIntervalSeconds` | `30` | Online players, sessions and live map positions |
 | `LogFlushIntervalSeconds` | `10` | Batches connection / transfer / death logs |
@@ -69,7 +73,7 @@ setting always wins.
 
 ## Security
 
-- The agent reads through read-only framework exports — it never issues database writes.
+- The agent reads through VORP's read-only exports — it never issues database writes.
 - Your API key is sent as a Bearer token over HTTPS and is stored **hashed** on the panel.
 - Keep `credentials.lua` private. It is gitignored here and must never be shared,
   committed, or reused across servers.
