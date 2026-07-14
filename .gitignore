@@ -1,0 +1,11 @@
+# Private credentials — never commit these
+credentials.lua
+
+# Logs
+*.log
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
